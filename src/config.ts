@@ -12,8 +12,8 @@ export const firebaseConfig = {
 
 // Shown on the Privacy, Terms and Support pages.
 export const legal = {
-  owner: '',
-  email: '',
+  owner: import.meta.env.VITE_LEGAL_OWNER,
+  email: import.meta.env.VITE_CONTACT_EMAIL,
   updated: '2026-12-23',
 }
 
