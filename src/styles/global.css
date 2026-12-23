@@ -924,12 +924,28 @@ button {
   border-radius: var(--radius-full);
 }
 
+/* Nombre y uso de cada dispositivo, bajo el dibujo. */
+.device-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.device-list dd {
+  margin: var(--space-xs, 4px) 0 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 /* Cuatro dispositivos no caben a tamaño completo en un móvil. */
 @media (max-width: 600px) {
   .devices {
     gap: var(--space-xs, 8px);
     padding-inline: var(--space-md);
   }
+
+  .device-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .device--watch { width: 32px; }
   .device--phone { width: 40px; }

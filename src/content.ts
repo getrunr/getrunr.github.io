@@ -10,6 +10,8 @@ export interface Chapter {
   body: string
   visual: VisualKind
   caption: string
+  /** Para qué sirve cada dispositivo; si está, sustituye al pie. */
+  devices?: { name: string; purpose: string }[]
   to: Route
 }
 
@@ -128,14 +130,14 @@ export const chapters: Chapter[] = pick<Chapter[]>(
     { id: 'plans', to: 'features/plans/', title: 'Plans', lead: 'Intervals in seconds.', body: 'Set distance, target pace and rest for each interval, or set a race goal and get a training plan for it.', visual: 'pace', caption: 'Pace curve of a session' },
     { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'What to run today.', body: 'The coach proposes a session from your recent running and adapts to your week.', visual: 'zones', caption: 'Time in each heart-rate zone' },
     { id: 'live-run', to: 'features/live-run/', title: 'Live guidance', lead: 'Faster. Slower. Spot on.', body: 'Runr compares your pace with the target and tells you, by voice and on screen, so you can keep your eyes on the road.', visual: 'live', caption: 'Target pace cues' },
-    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch and widgets', lead: 'On your wrist. One tap away.', body: 'Record from Apple Watch, follow from the Lock Screen and Dynamic Island, and start a run from a widget or Control Center.', visual: 'devices', caption: 'Apple Watch · iPhone · iPad · Mac (coming soon)' },
+    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch and widgets', lead: 'On your wrist. One tap away.', body: 'Record from Apple Watch, follow from the Lock Screen and Dynamic Island, and start a run from a widget or Control Center.', visual: 'devices', caption: 'Apple Watch · iPhone · iPad · Mac (coming soon)', devices: [{ name: 'Apple Watch', purpose: 'Record your run from your wrist' }, { name: 'iPhone', purpose: 'Run with live guidance and review each session' }, { name: 'iPad', purpose: 'Explore and analyse your data' }, { name: 'Mac (coming soon)', purpose: 'Explore and analyse your data' }] },
   ],
   [
     { id: 'sessions', to: 'features/sessions/', title: 'Sesiones', lead: 'Kilómetro a kilómetro.', body: 'Cada kilómetro completo queda como parcial, con gráficas de ritmo y pulsaciones de todo el recorrido. Mira dónde ganaste tiempo y dónde se te fue.', visual: 'splits', caption: 'Parciales por kilómetro' },
     { id: 'plans', to: 'features/plans/', title: 'Planes', lead: 'Series en segundos.', body: 'Define distancia, ritmo objetivo y descanso de cada intervalo, o marca una carrera y recibe un plan para prepararla.', visual: 'pace', caption: 'Curva de ritmo de una sesión' },
     { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'Qué correr hoy.', body: 'El coach propone una sesión a partir de lo que has corrido y se adapta a tu semana.', visual: 'zones', caption: 'Tiempo en cada zona de frecuencia cardiaca' },
     { id: 'live-run', to: 'features/live-run/', title: 'Guía en directo', lead: 'Más rápido. Más lento. Clavado.', body: 'Runr compara tu ritmo con el objetivo y te lo dice, por voz y en pantalla, para que no apartes la vista del camino.', visual: 'live', caption: 'Indicaciones de ritmo' },
-    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch y widgets', lead: 'En la muñeca. A un toque.', body: 'Registra desde el Apple Watch, síguelo en la pantalla de bloqueo y la Dynamic Island, y empieza a correr desde un widget o el Centro de control.', visual: 'devices', caption: 'Apple Watch · iPhone · iPad · Mac (próximamente)' },
+    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch y widgets', lead: 'En la muñeca. A un toque.', body: 'Registra desde el Apple Watch, síguelo en la pantalla de bloqueo y la Dynamic Island, y empieza a correr desde un widget o el Centro de control.', visual: 'devices', caption: 'Apple Watch · iPhone · iPad · Mac (próximamente)', devices: [{ name: 'Apple Watch', purpose: 'Registra tu carrera desde la muñeca' }, { name: 'iPhone', purpose: 'Corre con guía en directo y revisa cada sesión' }, { name: 'iPad', purpose: 'Explora y analiza tus datos' }, { name: 'Mac (próximamente)', purpose: 'Explora y analiza tus datos' }] },
   ],
 )
 

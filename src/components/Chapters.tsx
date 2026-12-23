@@ -53,7 +53,20 @@ function ChapterSection({ chapter, index }: { chapter: Chapter; index: number })
         </a>
         <figure className="chapter__figure">
           <Visual kind={chapter.visual} />
-          <figcaption>{chapter.caption}</figcaption>
+          <figcaption>
+            {chapter.devices ? (
+              <dl className="device-list">
+                {chapter.devices.map((d) => (
+                  <div key={d.name}>
+                    <dt>{d.name}</dt>
+                    <dd>{d.purpose}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              chapter.caption
+            )}
+          </figcaption>
         </figure>
       </div>
     </section>
