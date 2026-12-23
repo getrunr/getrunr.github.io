@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION || secrets.GOOGLE_SITE_VERIFICATION }}
           VITE_LEGAL_OWNER: ${{ vars.LEGAL_OWNER || secrets.LEGAL_OWNER }}
           VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || secrets.CONTACT_EMAIL }}
           VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY || secrets.FIREBASE_API_KEY }}

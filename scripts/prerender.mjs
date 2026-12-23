@@ -7,8 +7,39 @@ const shell = readFileSync('dist/index.html', 'utf8')
 const url = (lang, route) => `${origin}${lang === 'es' ? '/es/' : '/'}${route}`
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
+// What a crawler reads before the app runs: heading, summary and links. React replaces it.
+const fallback = (lang, [title, description]) =>
+  `<main class="sr-only"><h1>${escape(title)}</h1><p>${escape(description)}</p><nav><ul>${Object.entries(pages)
+    .map(([to, meta]) => `<li><a href="${url(lang, to).slice(origin.length)}">${escape(meta[lang][0])}</a></li>`)
+    .join('')}</ul></nav></main>`
+
+const app = (lang, description) => ({
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Runr',
+  description,
+  url: url(lang, ''),
+  image: `${origin}/icon.png`,
+  operatingSystem: 'iOS 26, watchOS 26',
+  applicationCategory: 'HealthApplication',
+  installUrl: 'https://apps.apple.com/app/id1627313100',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+})
+
+// Google Search Console ownership token, from the Pages environment.
+const verification = process.env.GOOGLE_SITE_VERIFICATION
+
 const html = (lang, route, [title, description]) =>
   shell
+    .replace('<div id="root"></div>', `<div id="root">${fallback(lang, [title, description])}</div>`)
+    .replace(
+      '</head>',
+      `  <meta name="apple-itunes-app" content="app-id=1627313100" />
+    <link rel="alternate" hreflang="x-default" href="${url('en', route)}" />
+    ${route === '' ? `<script type="application/ld+json">${JSON.stringify(app(lang, description))}</script>` : ''}
+    ${verification ? `<meta name="google-site-verification" content="${escape(verification)}" />` : ''}
+  </head>`,
+    )
     // holds the first paint until the app has rendered, so transitions never show a blank page
     .replace('<script type="module"', '<script type="module" blocking="render"')
     .replace('<html lang="en">', `<html lang="${lang}">`)
@@ -43,7 +74,7 @@ for (const [route, meta] of Object.entries(pages)) {
     urls.push(url(lang, route))
   }
 }
-writeFileSync('dist/404.html', html('en', '', pages[''].en))
+writeFileSync('dist/404.html', html('en', '', pages[''].en).replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>'))
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 console.log(`${urls.length} pages written`)

@@ -1,42 +1,102 @@
 {
   "": {
-    "en": ["Runr — Run your plan. We measure the rest.", "Runr is the running app for iPhone and Apple Watch: interval workouts, live pace guidance, splits, heart-rate zones and training plans."],
-    "es": ["Runr — Corre tu plan. El resto lo medimos nosotros.", "Runr es la app de running para iPhone y Apple Watch: series, guía de ritmo en directo, parciales, zonas de frecuencia cardiaca y planes de entrenamiento."]
+    "en": [
+      "Runr — Running app for intervals and training plans",
+      "Runr is the running app for iPhone and Apple Watch: interval workouts, live pace guidance, splits, heart-rate zones and training plans."
+    ],
+    "es": [
+      "Runr — App de running para series y planes de entrenamiento",
+      "Runr es la app de running para iPhone y Apple Watch: series, guía de ritmo en directo, parciales, zonas de frecuencia cardiaca y planes de entrenamiento."
+    ]
   },
   "features/sessions/": {
-    "en": ["Sessions and run analysis — Runr", "Splits, pace and heart-rate charts, zones, cadence, elevation and your full running history."],
-    "es": ["Sesiones y análisis — Runr", "Parciales, gráficas de ritmo y pulsaciones, zonas, cadencia, altitud y todo tu historial."]
+    "en": [
+      "Running splits, pace and heart-rate analysis — Runr",
+      "Splits, pace and heart-rate charts, zones, cadence, elevation and your full running history."
+    ],
+    "es": [
+      "Parciales, ritmo y pulsaciones de tus carreras — Runr",
+      "Parciales, gráficas de ritmo y pulsaciones, zonas, cadencia, altitud y todo tu historial."
+    ]
   },
   "features/plans/": {
-    "en": ["Training plans and intervals — Runr", "Build interval workouts and get a plan for your 5K, 10K, half marathon or marathon."],
-    "es": ["Planes y series — Runr", "Crea series y consigue un plan para tu 5K, 10K, media maratón o maratón."]
+    "en": [
+      "Interval workouts and 5K to marathon plans — Runr",
+      "Build interval workouts and get a plan for your 5K, 10K, half marathon or marathon."
+    ],
+    "es": [
+      "Series y planes de 5K a maratón — Runr",
+      "Crea series y consigue un plan para tu 5K, 10K, media maratón o maratón."
+    ]
   },
   "features/coach/": {
-    "en": ["Coach — Runr", "A running coach on your iPhone that proposes today's session and adapts to your week."],
-    "es": ["Coach — Runr", "Un entrenador en tu iPhone que propone la sesión de hoy y se adapta a tu semana."]
+    "en": [
+      "AI running coach on iPhone — Runr",
+      "A running coach on your iPhone that proposes today's session and adapts to your week."
+    ],
+    "es": [
+      "Entrenador de running con IA en iPhone — Runr",
+      "Un entrenador en tu iPhone que propone la sesión de hoy y se adapta a tu semana."
+    ]
   },
   "features/live-run/": {
-    "en": ["Live run guidance — Runr", "Live metrics, voice announcements, target-pace cues and Live Activities."],
-    "es": ["Carrera en directo — Runr", "Métricas en vivo, avisos por voz, indicaciones de ritmo y Live Activities."]
+    "en": [
+      "Live pace guidance and voice splits — Runr",
+      "Live metrics, voice announcements, target-pace cues and Live Activities."
+    ],
+    "es": [
+      "Ritmo en directo y avisos por voz al correr — Runr",
+      "Métricas en vivo, avisos por voz, indicaciones de ritmo y Live Activities."
+    ]
   },
   "features/watch-widgets/": {
-    "en": ["Apple Watch and widgets — Runr", "Record runs from your wrist and start them from widgets and Control Center."],
-    "es": ["Apple Watch y widgets — Runr", "Registra carreras desde la muñeca y empiézalas desde widgets y el Centro de control."]
+    "en": [
+      "Apple Watch running app and widgets — Runr",
+      "Record runs from your wrist and start them from widgets and Control Center."
+    ],
+    "es": [
+      "App de running para Apple Watch y widgets — Runr",
+      "Registra carreras desde la muñeca y empiézalas desde widgets y el Centro de control."
+    ]
   },
   "premium/": {
-    "en": ["Runr Premium", "Goal-based plans, adaptive weekly plans, unlimited coach and pace challenges. 7-day free trial."],
-    "es": ["Runr Premium", "Planes por objetivo, planes semanales adaptables, coach ilimitado y retos de ritmo. 7 días gratis."]
+    "en": [
+      "Runr Premium",
+      "Goal-based plans, adaptive weekly plans, unlimited coach and pace challenges. 7-day free trial."
+    ],
+    "es": [
+      "Runr Premium",
+      "Planes por objetivo, planes semanales adaptables, coach ilimitado y retos de ritmo. 7 días gratis."
+    ]
   },
   "support/": {
-    "en": ["Support — Runr", "Answers about Runr and how to contact us."],
-    "es": ["Soporte — Runr", "Respuestas sobre Runr y cómo contactar."]
+    "en": [
+      "Support — Runr",
+      "Answers about Runr and how to contact us."
+    ],
+    "es": [
+      "Soporte — Runr",
+      "Respuestas sobre Runr y cómo contactar."
+    ]
   },
   "privacy/": {
-    "en": ["Privacy Policy — Runr", "What data the Runr app and website handle."],
-    "es": ["Política de privacidad — Runr", "Qué datos tratan la app y la web de Runr."]
+    "en": [
+      "Privacy Policy — Runr",
+      "What data the Runr app and website handle."
+    ],
+    "es": [
+      "Política de privacidad — Runr",
+      "Qué datos tratan la app y la web de Runr."
+    ]
   },
   "terms/": {
-    "en": ["Terms and Conditions — Runr", "The terms for using the Runr app and website."],
-    "es": ["Términos y condiciones — Runr", "Las condiciones de uso de la app y la web de Runr."]
+    "en": [
+      "Terms and Conditions — Runr",
+      "The terms for using the Runr app and website."
+    ],
+    "es": [
+      "Términos y condiciones — Runr",
+      "Las condiciones de uso de la app y la web de Runr."
+    ]
   }
 }
