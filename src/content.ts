@@ -1,0 +1,166 @@
+// Home page and shared interface copy, in English and Spanish.
+import { pick, type Route } from './i18n'
+
+export type VisualKind = 'pace' | 'zones' | 'splits' | 'live' | 'devices'
+
+export interface Chapter {
+  id: string
+  title: string
+  lead: string
+  body: string
+  visual: VisualKind
+  caption: string
+  to: Route
+}
+
+export const site = {
+  name: 'runr',
+  tagline: pick('Run your plan. We measure the rest.', 'Corre tu plan. El resto lo medimos nosotros.'),
+  availability: pick('Download on the App Store', 'Descargar en el App Store'),
+}
+
+export const ui = pick(
+  {
+    menu: 'menu',
+    close: 'close',
+    pages: 'Pages',
+    scroll: 'Scroll',
+    theme: 'Theme',
+    dark: 'dark',
+    light: 'light',
+    more: 'Learn more',
+    otherLang: 'Español',
+    distance: 'Distance',
+    pace: 'Pace',
+    time: 'Time',
+    routeLabel: 'Route of a ten kilometre run',
+    bpm: 'bpm',
+    decimal: '.',
+    moving: 'On target',
+    faster: 'Faster',
+    notFound: 'This page does not exist.',
+    home: 'Back to the home page',
+    support: 'Support',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    cookies: 'Cookies',
+  },
+  {
+    menu: 'menú',
+    close: 'cerrar',
+    pages: 'Páginas',
+    scroll: 'Desliza',
+    theme: 'Tema',
+    dark: 'oscuro',
+    light: 'claro',
+    more: 'Saber más',
+    otherLang: 'English',
+    distance: 'Distancia',
+    pace: 'Ritmo',
+    time: 'Tiempo',
+    routeLabel: 'Recorrido de una carrera de diez kilómetros',
+    bpm: 'ppm',
+    decimal: ',',
+    moving: 'En ritmo',
+    faster: 'Más rápido',
+    notFound: 'Esta página no existe.',
+    home: 'Volver al inicio',
+    support: 'Soporte',
+    privacy: 'Privacidad',
+    terms: 'Términos',
+    cookies: 'Cookies',
+  },
+)
+
+// Same order as the app's tabs (Sessions, Plans, Coach), then what surrounds them.
+export const nav: { to: Route; label: string }[] = [
+  { to: 'features/sessions/', label: pick('Sessions', 'Sesiones') },
+  { to: 'features/plans/', label: pick('Plans', 'Planes') },
+  { to: 'features/coach/', label: 'Coach' },
+  { to: 'features/live-run/', label: pick('Live run', 'En carrera') },
+  { to: 'features/watch-widgets/', label: pick('Watch & widgets', 'Watch y widgets') },
+  { to: 'premium/', label: 'Premium' },
+]
+
+export const hero = pick(
+  {
+    intro: 'Runr is the running app for people who train with a plan, on iPhone and Apple Watch.',
+    statement: ['Every stride', 'counts.', 'Every number', 'too.'],
+  },
+  {
+    intro: 'Runr es la app de running para quien entrena con plan, en iPhone y Apple Watch.',
+    statement: ['Cada zancada', 'cuenta.', 'Cada dato', 'también.'],
+  },
+)
+
+export const manifesto = pick(
+  'Running is simple. Understanding how you run should not be any harder. Runr turns GPS, heart rate and time into clear answers: how fast you are going, what it is costing you and how much you have improved.',
+  'Correr es sencillo. Entender cómo corres no debería ser más difícil. Runr convierte el GPS, el pulso y el tiempo en respuestas claras: a qué ritmo vas, cuánto te está costando y cuánto has mejorado.',
+)
+
+export const route = {
+  eyebrow: pick('Live', 'En directo'),
+  captions: pick(
+    ['Your route, distance and pace as you go.', 'Voice announcements for every kilometre and interval.', 'Ten kilometres. All recorded.'],
+    ['Tu ruta, distancia y ritmo mientras corres.', 'Avisos por voz de cada kilómetro e intervalo.', 'Diez kilómetros. Todos registrados.'],
+  ),
+  totalKm: 10,
+  totalSeconds: 3124,
+  basePace: 312,
+}
+
+export const chaptersIntro = pick(
+  {
+    eyebrow: 'What Runr does',
+    title: ['Plan it,', 'run it,', 'understand it'],
+    body: 'Every screen is made to be read at a glance, halfway through an interval or right after it, with your heart still racing.',
+  },
+  {
+    eyebrow: 'Lo que hace Runr',
+    title: ['Planifica,', 'corre,', 'entiende'],
+    body: 'Cada pantalla está pensada para leerse de un vistazo, en mitad de una serie o al acabar, con el pulso todavía alto.',
+  },
+)
+
+export const chapters: Chapter[] = pick<Chapter[]>(
+  [
+    { id: 'sessions', to: 'features/sessions/', title: 'Sessions', lead: 'Kilometre by kilometre.', body: 'Every full kilometre is kept as a split, with charts of pace and heart rate over the whole distance. See where you gained time and where it slipped.', visual: 'splits', caption: 'Splits per kilometre' },
+    { id: 'plans', to: 'features/plans/', title: 'Plans', lead: 'Intervals in seconds.', body: 'Set distance, target pace and rest for each interval, or set a race goal and get a training plan for it.', visual: 'pace', caption: 'Pace curve of a session' },
+    { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'What to run today.', body: 'The coach proposes a session from your recent running and adapts to your week.', visual: 'zones', caption: 'Time in each heart-rate zone' },
+    { id: 'live-run', to: 'features/live-run/', title: 'Live guidance', lead: 'Faster. Slower. Spot on.', body: 'Runr compares your pace with the target and tells you, by voice and on screen, so you can keep your eyes on the road.', visual: 'live', caption: 'Target pace cues' },
+    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch and widgets', lead: 'On your wrist. One tap away.', body: 'Record from Apple Watch, follow from the Lock Screen and Dynamic Island, and start a run from a widget or Control Center.', visual: 'devices', caption: 'Apple Watch · iPhone' },
+  ],
+  [
+    { id: 'sessions', to: 'features/sessions/', title: 'Sesiones', lead: 'Kilómetro a kilómetro.', body: 'Cada kilómetro completo queda como parcial, con gráficas de ritmo y pulsaciones de todo el recorrido. Mira dónde ganaste tiempo y dónde se te fue.', visual: 'splits', caption: 'Parciales por kilómetro' },
+    { id: 'plans', to: 'features/plans/', title: 'Planes', lead: 'Series en segundos.', body: 'Define distancia, ritmo objetivo y descanso de cada intervalo, o marca una carrera y recibe un plan para prepararla.', visual: 'pace', caption: 'Curva de ritmo de una sesión' },
+    { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'Qué correr hoy.', body: 'El coach propone una sesión a partir de lo que has corrido y se adapta a tu semana.', visual: 'zones', caption: 'Tiempo en cada zona de frecuencia cardiaca' },
+    { id: 'live-run', to: 'features/live-run/', title: 'Guía en directo', lead: 'Más rápido. Más lento. Clavado.', body: 'Runr compara tu ritmo con el objetivo y te lo dice, por voz y en pantalla, para que no apartes la vista del camino.', visual: 'live', caption: 'Indicaciones de ritmo' },
+    { id: 'devices', to: 'features/watch-widgets/', title: 'Watch y widgets', lead: 'En la muñeca. A un toque.', body: 'Registra desde el Apple Watch, síguelo en la pantalla de bloqueo y la Dynamic Island, y empieza a correr desde un widget o el Centro de control.', visual: 'devices', caption: 'Apple Watch · iPhone' },
+  ],
+)
+
+export const marquee = ['iPhone', 'Apple Watch', 'Widgets', 'Live Activities']
+
+export const outro = pick(
+  { title: ['Go for', 'a run.'], body: 'Recording, splits and history are free forever.' },
+  { title: ['Sal a', 'correr.'], body: 'Registrar, parciales e historial son gratis para siempre.' },
+)
+
+export const zones = pick(
+  ['Recovery', 'Base', 'Tempo', 'Threshold', 'Max'],
+  ['Recuperación', 'Base', 'Tempo', 'Umbral', 'Máximo'],
+).map((name, i) => ({
+  label: `Z${i + 1}`,
+  name,
+  share: [0.14, 0.38, 0.27, 0.15, 0.06][i],
+  color: ['var(--color-colored-on-surface-1)', 'var(--color-colored-on-surface-2)', 'var(--color-zone-3)', 'var(--color-zone-4)', 'var(--color-zone-5)'][i],
+}))
+
+export const splits = [
+  { km: 1, pace: '5:21', bpm: 142, rel: 0.62 },
+  { km: 2, pace: '5:14', bpm: 151, rel: 0.7 },
+  { km: 3, pace: '5:09', bpm: 156, rel: 0.78 },
+  { km: 4, pace: '5:12', bpm: 158, rel: 0.74 },
+  { km: 5, pace: '4:58', bpm: 164, rel: 0.92 },
+  { km: 6, pace: '5:03', bpm: 166, rel: 0.86 },
+]
