@@ -166,3 +166,30 @@ export const splits = [
   { km: 5, pace: '4:58', bpm: 164, rel: 0.92 },
   { km: 6, pace: '5:03', bpm: 166, rel: 0.86 },
 ]
+
+export const privacy = pick(
+  {
+    eyebrow: 'Privacy first',
+    title: 'Your data stays yours.',
+    body: 'We don’t host your runs. We have no server that receives them.',
+    points: [
+      { title: 'On your devices', text: 'Your runs are recorded and analysed on your own devices, not on our servers.' },
+      { title: 'In your account', text: 'Syncing goes through your own iCloud. We cannot read it.' },
+      { title: 'No ads, no tracking', text: 'The app has no advertising or third-party analytics.' },
+    ],
+    note: 'To show the weather for a run, the app sends its location to Apple Weather.',
+    link: 'Read the privacy policy',
+  },
+  {
+    eyebrow: 'La privacidad primero',
+    title: 'Tus datos son tuyos.',
+    body: 'No alojamos tus carreras. No tenemos ningún servidor que las reciba.',
+    points: [
+      { title: 'En tus dispositivos', text: 'Tus carreras se registran y analizan en tus dispositivos, no en nuestros servidores.' },
+      { title: 'En tu cuenta', text: 'La sincronización pasa por tu propio iCloud. No podemos leerlo.' },
+      { title: 'Sin anuncios ni rastreo', text: 'La app no incluye publicidad ni analítica de terceros.' },
+    ],
+    note: 'Para mostrar el tiempo de una carrera, la app envía su ubicación a Apple Weather.',
+    link: 'Leer la política de privacidad',
+  },
+)

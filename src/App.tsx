@@ -5,6 +5,7 @@ import { Cursor } from './components/Cursor'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Manifesto } from './components/Manifesto'
+import { Privacy } from './components/Privacy'
 import { RouteScene } from './components/RouteScene'
 import { Chapters } from './components/Chapters'
 import { Marquee } from './components/Marquee'
@@ -36,6 +37,7 @@ export default function App() {
         <main>
           <Hero ready={ready} />
           <Manifesto />
+          <Privacy />
           <RouteScene />
           <Chapters />
           <Marquee />
