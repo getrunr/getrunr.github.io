@@ -473,6 +473,29 @@ button {
   overflow: visible;
 }
 
+.route__contour {
+  fill: none;
+  stroke: var(--color-on-background-muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.22;
+}
+
+.route__contour--major {
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.route__contours text {
+  fill: var(--color-on-background-muted);
+  stroke: var(--color-background);
+  stroke-width: 6;
+  paint-order: stroke;
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
 .route__ghost,
 .route__line {
   fill: none;

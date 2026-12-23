@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { route, ui } from '../content'
 import { prefersReducedMotion } from '../motion/ease'
+import { contours, elevations } from '../visuals/contours'
 
 const PATH =
   'M 70 470 C 160 380, 140 260, 250 230 S 420 300, 470 210 S 520 80, 640 100 S 800 170, 780 280 S 640 380, 720 460 S 880 520, 930 400'
@@ -76,7 +77,23 @@ export function RouteScene() {
               <stop offset="0.5" stopColor="var(--metric-distance-2)" />
               <stop offset="1" stopColor="var(--metric-distance-3)" />
             </linearGradient>
+            {/* El mapa se desvanece hacia los bordes para no competir con el texto. */}
+            <radialGradient id="route-fade">
+              <stop offset="0.45" stopColor="white" />
+              <stop offset="1" stopColor="black" />
+            </radialGradient>
+            <mask id="route-mask" maskUnits="userSpaceOnUse" x="-200" y="-60" width="1400" height="720">
+              <rect x="-200" y="-60" width="1400" height="720" fill="url(#route-fade)" />
+            </mask>
           </defs>
+          <g className="route__contours" mask="url(#route-mask)" aria-hidden="true">
+            {contours.map((c, i) => (
+              <path key={i} d={c.d} className={c.major ? 'route__contour route__contour--major' : 'route__contour'} />
+            ))}
+            {elevations.map((e) => (
+              <text key={e.text} x={e.x} y={e.y}>{e.text}</text>
+            ))}
+          </g>
           <path d={PATH} className="route__ghost" />
           <path d={PATH} className="route__line" ref={path} stroke="url(#route-gradient)" />
           <g ref={runner}>
