@@ -121,7 +121,7 @@ const html = (lang, route, [title, description]) =>
     <meta property="og:image" content="${origin}/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Runr: run your plan, we measure the rest" />
+    <meta property="og:image:alt" content="${lang === 'es' ? 'Runr: corre tu plan, el resto lo medimos nosotros' : 'Runr: run your plan, we measure the rest'}" />
     <meta name="twitter:card" content="summary_large_image" />`,
     )
 
