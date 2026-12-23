@@ -1,14 +1,13 @@
-// Everything you need to fill in lives in this file.
+// Site settings.
 
-// Firebase console → Project settings → General → Your apps → Web app → "SDK setup and configuration".
-// Google Analytics must be enabled on the project, or there is no measurementId.
-// These values are public by design (every visitor's browser receives them), so committing them is fine.
+// Set at build time from the variables of the repository's `github-pages` environment
+// (or a local .env.local). They are public by design: every visitor's browser receives them.
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
-  measurementId: '',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 }
 
 // Shown on the Privacy, Terms and Support pages.

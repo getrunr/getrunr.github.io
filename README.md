@@ -2,6 +2,7 @@
 
 Website of Runr: https://getrunr.github.io (English at `/`, Spanish at `/es/`).
 
-- `src/config.ts`: Firebase web config and the legal owner and contact shown on the legal pages.
+- Analytics: add these variables to the `github-pages` environment (Settings → Environments), then re-run the deploy: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`, `FIREBASE_MEASUREMENT_ID`. Without them there is no tracking and no cookie banner.
+- `src/config.ts`: the legal owner and contact shown on the legal pages.
 - `src/pages.json`: pages and their titles. `src/content.ts` and `src/subpages.ts`: the copy.
 - `npm run dev` to work on it, `npm run build` to build. Every push to `main` publishes.

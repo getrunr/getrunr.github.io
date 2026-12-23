@@ -21,7 +21,15 @@ const html = (lang, route, [title, description]) =>
     <link rel="alternate" hreflang="es" href="${url('es', route)}" />
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(description)}" />
-    <meta property="og:url" content="${url(lang, route)}" />`,
+    <meta property="og:url" content="${url(lang, route)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Runr" />
+    <meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_US'}" />
+    <meta property="og:image" content="${origin}/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Runr: run your plan, we measure the rest" />
+    <meta name="twitter:card" content="summary_large_image" />`,
     )
 
 const urls = []
