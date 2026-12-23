@@ -34,7 +34,7 @@ export function Outro() {
   )
 
   return (
-    <footer className="outro" ref={ref}>
+    <footer className="outro" data-view="outro" ref={ref}>
       <div className="outro__panel">
         <h2 className="outro__title" aria-label={outro.title.join(' ')}>
           {outro.title.map((line) => (

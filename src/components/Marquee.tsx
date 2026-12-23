@@ -30,7 +30,7 @@ export function Marquee() {
 
   const items = [...marquee, ...marquee, ...marquee, ...marquee]
   return (
-    <div className="marquee" ref={ref} aria-label={marquee.join(', ')}>
+    <div className="marquee" data-view="marquee" ref={ref} aria-label={marquee.join(', ')}>
       <div className="marquee__track" aria-hidden="true">
         {items.map((item, i) => (
           <span className="marquee__item" key={i}>

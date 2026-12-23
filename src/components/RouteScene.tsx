@@ -62,7 +62,7 @@ export function RouteScene() {
   )
 
   return (
-    <section className="route" ref={ref}>
+    <section className="route" data-view="route_scene" ref={ref}>
       <div className="route__sticky">
         <span className="eyebrow route__eyebrow">
           <span className="live-dot" />

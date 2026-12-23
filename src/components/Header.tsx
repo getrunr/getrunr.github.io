@@ -91,7 +91,7 @@ export function Header({ ready, intro }: { ready: boolean; intro: boolean }) {
   }, [open, lenis])
 
   return (
-    <header className="header" ref={root}>
+    <header className="header" ref={root} data-area="header">
       <a className="header__pill header__logo" href={href('')}>
         <svg className="header__mark" viewBox="50 50 591.1 483" aria-hidden="true">
           {/* runr_mark from the app's asset catalog */}
@@ -99,12 +99,12 @@ export function Header({ ready, intro }: { ready: boolean; intro: boolean }) {
         </svg>
         {site.name}
       </a>
-      <button className="header__pill header__toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
+      <button className="header__pill header__toggle" data-track={open ? 'menu_close' : 'menu_open'} aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
         {open ? ui.close : ui.menu}
         <span className={`header__burger${open ? ' is-open' : ''}`} aria-hidden="true" />
       </button>
 
-      <nav className="menu" id="menu" aria-label={ui.pages} inert={!open}>
+      <nav data-area="menu" className="menu" id="menu" aria-label={ui.pages} inert={!open}>
         <ol className="menu__list">
           {nav.map((item, i) => (
             <li key={item.to} className="menu__row">
@@ -117,7 +117,7 @@ export function Header({ ready, intro }: { ready: boolean; intro: boolean }) {
         </ol>
         <div className="menu__foot">
           <a href={APP_STORE_URL}>{site.availability}</a>
-          <button className="menu__theme" onClick={toggleTheme}>
+          <button className="menu__theme" data-track={`theme_to_${theme === 'dark' ? 'light' : 'dark'}`} onClick={toggleTheme}>
             {ui.theme}: {theme === 'dark' ? ui.dark : ui.light}
           </button>
         </div>

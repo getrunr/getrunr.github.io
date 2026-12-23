@@ -27,7 +27,7 @@ export function Manifesto() {
   )
 
   return (
-    <section className="manifesto" ref={ref}>
+    <section className="manifesto" data-view="manifesto" ref={ref}>
       <Words as="p" className="manifesto__text" text={manifesto} />
     </section>
   )

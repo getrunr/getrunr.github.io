@@ -51,7 +51,7 @@ export function Hero({ ready }: { ready: boolean }) {
   )
 
   return (
-    <section className="hero" id="top" ref={ref}>
+    <section className="hero" id="top" data-view="hero" ref={ref}>
       <div className="hero__stage">
         <div className="hero__rule" aria-hidden="true">
           <span className="hero__line" />

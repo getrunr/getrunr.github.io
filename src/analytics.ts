@@ -25,12 +25,37 @@ export async function start() {
   if (!(await isSupported())) return
   const analytics = initializeAnalytics(initializeApp(firebaseConfig))
   // page_view is automatic: every page is a full document load.
-  document.addEventListener('click', (e) => {
-    const link = (e.target as Element).closest('a')
-    if (!link) return
-    const name = link.href.startsWith('https://apps.apple.com/app/') ? 'app_store_click' : link.origin !== location.origin ? 'outbound_click' : null
-    if (name) logEvent(analytics, name, { link_url: link.href, page_path: location.pathname, site_language: lang })
-  })
+  const log = (name: string, params: Record<string, string>) =>
+    logEvent(analytics, name, { page_path: location.pathname, site_language: lang, ...params })
+
+  // Every link and button, without naming them one by one. Capture phase: read the label before React changes it.
+  document.addEventListener(
+    'click',
+    (e) => {
+      const el = (e.target as Element).closest('a, button')
+      const area = el?.closest('[data-area]')?.getAttribute('data-area') ?? 'page'
+      if (!el || area === 'consent') return
+      const element = el.getAttribute('data-track') ?? el.getAttribute('href') ?? el.textContent?.trim() ?? ''
+      log('ui_click', { element, area })
+      if (!(el instanceof HTMLAnchorElement)) return
+      if (el.href.startsWith('https://apps.apple.com/app/')) log('app_store_click', { link_url: el.href, area })
+      else if (el.origin !== location.origin) log('outbound_click', { link_url: el.href, area })
+    },
+    true,
+  )
+
+  // Everything marked data-view counts once, when half of it (or half the screen) is visible.
+  const views = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting, intersectionRatio, intersectionRect } of entries) {
+        if (!isIntersecting || (intersectionRatio < 0.5 && intersectionRect.height < innerHeight / 2)) continue
+        views.unobserve(target)
+        log('content_view', { content_id: target.getAttribute('data-view')! })
+      }
+    },
+    { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] },
+  )
+  document.querySelectorAll('[data-view]').forEach((el) => views.observe(el))
 }
 
 export function choose(value: 'granted' | 'denied') {

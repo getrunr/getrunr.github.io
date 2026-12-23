@@ -8,7 +8,7 @@ import { Footer } from './Footer'
 export function Page({ page }: { page: Subpage | null }) {
   if (!page) {
     return (
-      <main className="page">
+      <main className="page" data-view="not_found">
         <h1 className="page__title">404</h1>
         <p className="page__lead">{ui.notFound}</p>
         <a className="page__cta" href={href('')}>{ui.home}</a>
@@ -18,13 +18,17 @@ export function Page({ page }: { page: Subpage | null }) {
   }
   return (
     <main className="page">
-      <span className="eyebrow">{page.eyebrow}</span>
+      <span className="eyebrow" data-view="intro">{page.eyebrow}</span>
       <h1 className="page__title">{page.title}</h1>
       <p className="page__lead">{page.lead}</p>
-      {page.visual && <Visual kind={page.visual} />}
+      {page.visual && (
+        <div data-view="visual">
+          <Visual kind={page.visual} />
+        </div>
+      )}
       <div className="page__sections">
-        {page.sections.map((s) => (
-          <section className="page__section" key={s.title}>
+        {page.sections.map((s, i) => (
+          <section className="page__section" key={s.title} data-view={`section_${i + 1}`}>
             <h2>{s.title}</h2>
             <div>
               {s.text && <p>{s.text}</p>}
@@ -40,7 +44,7 @@ export function Page({ page }: { page: Subpage | null }) {
           </section>
         ))}
       </div>
-      <a className="page__cta" href={APP_STORE_URL}>{site.availability}</a>
+      <a className="page__cta" href={APP_STORE_URL} data-view="cta">{site.availability}</a>
       <Footer />
     </main>
   )

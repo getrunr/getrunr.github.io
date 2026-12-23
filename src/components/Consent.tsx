@@ -20,7 +20,7 @@ export function Consent() {
   }
 
   return (
-    <section className="consent" role="dialog" aria-label="Cookies">
+    <section data-area="consent" className="consent" role="dialog" aria-label="Cookies">
       <p>
         {pick('We would like to count visits with Google Analytics, which sets cookies.', 'Nos gustaría contar las visitas con Google Analytics, que usa cookies.')}{' '}
         <a href={href('privacy/')}>{pick('Privacy', 'Privacidad')}</a>

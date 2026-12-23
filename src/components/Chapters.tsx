@@ -37,7 +37,7 @@ function ChapterSection({ chapter, index }: { chapter: Chapter; index: number })
   )
 
   return (
-    <section className="chapter" id={chapter.id} ref={ref}>
+    <section className="chapter" id={chapter.id} data-view={`chapter_${chapter.id}`} ref={ref}>
       <span className="chapter__rule" aria-hidden="true" />
       <div className="chapter__aside">
         <span className="chapter__num" aria-hidden="true">
@@ -63,7 +63,7 @@ function ChapterSection({ chapter, index }: { chapter: Chapter; index: number })
 export function Chapters() {
   return (
     <div className="chapters">
-      <header className="chapters__intro">
+      <header className="chapters__intro" data-view="chapters_intro">
         <span className="eyebrow">{chaptersIntro.eyebrow}</span>
         <h2 className="chapters__title" aria-label={chaptersIntro.title.join(' ')}>
           {chaptersIntro.title.map((line, i) => (
