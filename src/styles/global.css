@@ -909,13 +909,32 @@ button {
   border-radius: clamp(6px, 1vw, 12px);
 }
 
-.device__ring {
-  width: 38%;
-  max-width: 44px;
+.device__icon {
+  width: 58%;
+  max-width: 52px;
+  height: auto;
   aspect-ratio: 1;
+}
+
+.device--mac .device__icon {
+  width: 34%;
+}
+
+.device--watch .device__icon {
   border-radius: var(--radius-full);
-  border: 5px solid var(--color-primary);
-  border-right-color: color-mix(in srgb, var(--color-border-subtle) 35%, transparent);
+}
+
+/* Cuatro dispositivos no caben a tamaño completo en un móvil. */
+@media (max-width: 600px) {
+  .devices {
+    gap: var(--space-xs, 8px);
+    padding-inline: var(--space-md);
+  }
+
+  .device--watch { width: 32px; }
+  .device--phone { width: 40px; }
+  .device--tablet { width: 62px; }
+  .device--mac { width: 84px; }
 }
 
 /* --- Cinta -------------------------------------------------------------- */

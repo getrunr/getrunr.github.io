@@ -156,17 +156,17 @@ function DevicesVisual() {
     gsap.utils.toArray<HTMLElement>('.device').forEach((el, i) => {
       gsap.fromTo(
         el,
-        { y: 40 + i * 34 },
-        { y: -(20 + i * 22), ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } },
+        { y: 30 + i * 18 },
+        { y: -(16 + i * 10), ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } },
       )
     })
-    gsap.from('.device__ring', { scale: 0, duration: 1, ease: EASE.out, stagger: STAGGER.items, scrollTrigger: enterAt(root) })
+    gsap.from('.device__icon', { scale: 0, duration: 1, ease: EASE.out, stagger: STAGGER.items, scrollTrigger: enterAt(root) })
   })
   return (
     <div className="visual devices" ref={ref} aria-hidden="true">
-      {(['watch', 'phone'] as const).map((kind) => (
+      {(['watch', 'phone', 'tablet', 'mac'] as const).map((kind) => (
         <div className={`device device--${kind}`} key={kind}>
-          <span className="device__ring" />
+          <img className="device__icon" src="/icon.png" alt="" width={180} height={180} />
         </div>
       ))}
     </div>
