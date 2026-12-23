@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { splits, ui, zones, type VisualKind } from '../content'
+import { units } from '../i18n'
 import { EASE, STAGGER, prefersReducedMotion } from '../motion/ease'
 
 // Cada visual recibe su propio contenedor como scope y declara una animación
@@ -52,7 +53,7 @@ function PaceVisual() {
         <path className="pace__line" d={d} stroke="url(#pace-gradient)" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className="pace__tag">
-        4:58 <small>/km</small>
+        {units('4:58', '7:59')} <small>{units('/km', '/mi')}</small>
       </span>
     </div>
   )

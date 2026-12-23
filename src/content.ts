@@ -1,5 +1,5 @@
 // Home page and shared interface copy, in English and Spanish.
-import { pick, type Route } from './i18n'
+import { pick, units, type Route } from './i18n'
 
 export type VisualKind = 'pace' | 'zones' | 'splits' | 'live' | 'devices'
 
@@ -35,7 +35,7 @@ export const ui = pick(
     distance: 'Distance',
     pace: 'Pace',
     time: 'Time',
-    routeLabel: 'Route of a ten kilometre run',
+    routeLabel: units('Route of a ten kilometre run', 'Route of a six mile run'),
     bpm: 'bpm',
     decimal: '.',
     moving: 'On target',
@@ -60,7 +60,7 @@ export const ui = pick(
     distance: 'Distancia',
     pace: 'Ritmo',
     time: 'Tiempo',
-    routeLabel: 'Recorrido de una carrera de diez kilómetros',
+    routeLabel: units('Recorrido de una carrera de diez kilómetros', 'Recorrido de una carrera de seis millas'),
     bpm: 'ppm',
     decimal: ',',
     moving: 'En ritmo',
@@ -103,12 +103,12 @@ export const manifesto = pick(
 export const route = {
   eyebrow: pick('Live', 'En directo'),
   captions: pick(
-    ['Your route, distance and pace as you go.', 'Voice announcements for every kilometre and interval.', 'Ten kilometres. All recorded.'],
-    ['Tu ruta, distancia y ritmo mientras corres.', 'Avisos por voz de cada kilómetro e intervalo.', 'Diez kilómetros. Todos registrados.'],
+    ['Your route, distance and pace as you go.', units('Voice announcements for every kilometre and interval.', 'Voice announcements for every mile and interval.'), units('Ten kilometres. All recorded.', '6.2 miles. All recorded.')],
+    ['Tu ruta, distancia y ritmo mientras corres.', units('Avisos por voz de cada kilómetro e intervalo.', 'Avisos por voz de cada milla e intervalo.'), units('Diez kilómetros. Todos registrados.', '6,2 millas. Todos registrados.')],
   ),
-  totalKm: 10,
+  totalDistance: units(10, 6.21),
   totalSeconds: 3124,
-  basePace: 312,
+  basePace: units(312, 502),
 }
 
 export const chaptersIntro = pick(
@@ -126,14 +126,14 @@ export const chaptersIntro = pick(
 
 export const chapters: Chapter[] = pick<Chapter[]>(
   [
-    { id: 'sessions', to: 'features/sessions/', title: 'Sessions', lead: 'Kilometre by kilometre.', body: 'Every full kilometre is kept as a split, with charts of pace and heart rate over the whole distance. See where you gained time and where it slipped.', visual: 'splits', caption: 'Splits per kilometre' },
+    { id: 'sessions', to: 'features/sessions/', title: 'Sessions', lead: units('Kilometre by kilometre.', 'Mile by mile.'), body: units('Every full kilometre', 'Every full mile') + ' is kept as a split, with charts of pace and heart rate over the whole distance. See where you gained time and where it slipped.', visual: 'splits', caption: units('Splits per kilometre', 'Splits per mile') },
     { id: 'plans', to: 'features/plans/', title: 'Plans', lead: 'Intervals in seconds.', body: 'Set distance, target pace and rest for each interval, or set a race goal and get a training plan for it.', visual: 'pace', caption: 'Pace curve of a session' },
     { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'What to run today.', body: 'The coach proposes a session from your recent running and adapts to your week.', visual: 'zones', caption: 'Time in each heart-rate zone' },
     { id: 'live-run', to: 'features/live-run/', title: 'Live guidance', lead: 'Faster. Slower. Spot on.', body: 'Runr compares your pace with the target and tells you, by voice and on screen, so you can keep your eyes on the road.', visual: 'live', caption: 'Target pace cues' },
     { id: 'devices', to: 'features/watch-widgets/', title: 'Watch and widgets', lead: 'On your wrist. One tap away.', body: 'Record from Apple Watch, follow from the Lock Screen and Dynamic Island, and start a run from a widget or Control Center.', visual: 'devices', caption: 'Apple Watch · iPhone · iPad · Mac (coming soon)', devices: [{ name: 'Apple Watch', purpose: 'Record your run from your wrist' }, { name: 'iPhone', purpose: 'Run with live guidance and review each session' }, { name: 'iPad', purpose: 'Explore and analyse your data' }, { name: 'Mac (coming soon)', purpose: 'Explore and analyse your data' }] },
   ],
   [
-    { id: 'sessions', to: 'features/sessions/', title: 'Sesiones', lead: 'Kilómetro a kilómetro.', body: 'Cada kilómetro completo queda como parcial, con gráficas de ritmo y pulsaciones de todo el recorrido. Mira dónde ganaste tiempo y dónde se te fue.', visual: 'splits', caption: 'Parciales por kilómetro' },
+    { id: 'sessions', to: 'features/sessions/', title: 'Sesiones', lead: units('Kilómetro a kilómetro.', 'Milla a milla.'), body: units('Cada kilómetro completo', 'Cada milla completa') + ' queda como parcial, con gráficas de ritmo y pulsaciones de todo el recorrido. Mira dónde ganaste tiempo y dónde se te fue.', visual: 'splits', caption: units('Parciales por kilómetro', 'Parciales por milla') },
     { id: 'plans', to: 'features/plans/', title: 'Planes', lead: 'Series en segundos.', body: 'Define distancia, ritmo objetivo y descanso de cada intervalo, o marca una carrera y recibe un plan para prepararla.', visual: 'pace', caption: 'Curva de ritmo de una sesión' },
     { id: 'coach', to: 'features/coach/', title: 'Coach', lead: 'Qué correr hoy.', body: 'El coach propone una sesión a partir de lo que has corrido y se adapta a tu semana.', visual: 'zones', caption: 'Tiempo en cada zona de frecuencia cardiaca' },
     { id: 'live-run', to: 'features/live-run/', title: 'Guía en directo', lead: 'Más rápido. Más lento. Clavado.', body: 'Runr compara tu ritmo con el objetivo y te lo dice, por voz y en pantalla, para que no apartes la vista del camino.', visual: 'live', caption: 'Indicaciones de ritmo' },
@@ -159,12 +159,12 @@ export const zones = pick(
 }))
 
 export const splits = [
-  { km: 1, pace: '5:21', bpm: 142, rel: 0.62 },
-  { km: 2, pace: '5:14', bpm: 151, rel: 0.7 },
-  { km: 3, pace: '5:09', bpm: 156, rel: 0.78 },
-  { km: 4, pace: '5:12', bpm: 158, rel: 0.74 },
-  { km: 5, pace: '4:58', bpm: 164, rel: 0.92 },
-  { km: 6, pace: '5:03', bpm: 166, rel: 0.86 },
+  { km: 1, pace: units('5:21', '8:37'), bpm: 142, rel: 0.62 },
+  { km: 2, pace: units('5:14', '8:25'), bpm: 151, rel: 0.7 },
+  { km: 3, pace: units('5:09', '8:17'), bpm: 156, rel: 0.78 },
+  { km: 4, pace: units('5:12', '8:22'), bpm: 158, rel: 0.74 },
+  { km: 5, pace: units('4:58', '7:59'), bpm: 164, rel: 0.92 },
+  { km: 6, pace: units('5:03', '8:08'), bpm: 166, rel: 0.86 },
 ]
 
 export const privacy = pick(

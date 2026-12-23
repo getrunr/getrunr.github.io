@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { route, ui } from '../content'
+import { units } from '../i18n'
 import { prefersReducedMotion } from '../motion/ease'
 import { contours, elevations } from '../visuals/contours'
 
@@ -36,7 +37,7 @@ export function RouteScene() {
         line.style.strokeDashoffset = `${length * (1 - p)}`
         const point = line.getPointAtLength(length * p)
         runner.current!.setAttribute('transform', `translate(${point.x} ${point.y})`)
-        km.current!.textContent = (route.totalKm * p).toFixed(2).replace('.', ui.decimal)
+        km.current!.textContent = (route.totalDistance * p).toFixed(2).replace('.', ui.decimal)
         time.current!.textContent = clock(route.totalSeconds * p)
         rhythm.current!.textContent = p === 0 ? '–:––' : pace(route.basePace + Math.sin(p * 14) * 9 - p * 6)
         const active = Math.min(captions.length - 1, Math.floor(p * captions.length))
@@ -91,7 +92,7 @@ export function RouteScene() {
               <path key={i} d={c.d} className={c.major ? 'route__contour route__contour--major' : 'route__contour'} />
             ))}
             {elevations.map((e) => (
-              <text key={e.text} x={e.x} y={e.y}>{e.text}</text>
+              <text key={e.metres} x={e.x} y={e.y}>{units(`${e.metres} m`, `${Math.round((e.metres * 3.28084) / 10) * 10} ft`)}</text>
             ))}
           </g>
           <path d={PATH} className="route__ghost" />
@@ -106,13 +107,13 @@ export function RouteScene() {
           <div>
             <dt>{ui.distance}</dt>
             <dd>
-              <span ref={km}>0{ui.decimal}00</span> <small>km</small>
+              <span ref={km}>0{ui.decimal}00</span> <small>{units('km', 'mi')}</small>
             </dd>
           </div>
           <div>
             <dt>{ui.pace}</dt>
             <dd>
-              <span ref={rhythm}>–:––</span> <small>/km</small>
+              <span ref={rhythm}>–:––</span> <small>{units('/km', '/mi')}</small>
             </dd>
           </div>
           <div>

@@ -12,3 +12,6 @@ export const route: Route | null = rest in pages ? (rest as Route) : null
 export const href = (to: Route, l: Lang = lang) => `${l === 'es' ? '/es/' : '/'}${to}`
 export const pick = <T>(en: T, es: T): T => (lang === 'es' ? es : en)
 document.documentElement.lang = lang
+/** Visitors whose browser is set to a US locale read distances in miles. */
+export const imperial = /-US$/i.test(navigator.language)
+export const units = <T>(metric: T, us: T): T => (imperial ? us : metric)

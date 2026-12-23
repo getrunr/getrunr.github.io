@@ -1,6 +1,6 @@
 // Copy of every page other than the home page.
 import { APPLE_EULA_URL, legal } from './config'
-import { pick, type Route } from './i18n'
+import { pick, type Route, units } from './i18n'
 import type { VisualKind } from './content'
 
 export interface Section {
@@ -26,7 +26,7 @@ const en: Record<Exclude<Route, ''>, Subpage> = {
   'features/sessions/': {
     eyebrow: 'Sessions', title: 'Understand every run', lead: 'Your whole history, and what happened inside each run.', visual: 'splits',
     sections: [
-      { title: 'Splits', text: 'A split for every full kilometre.' },
+      { title: 'Splits', text: units('A split for every full kilometre.', 'A split for every full mile.') },
       { title: 'Charts', text: 'Pace and heart rate drawn over the whole distance.' },
       { title: 'Zones, cadence, elevation', items: ['Time in each heart-rate zone', 'Cadence', 'Elevation profile'] },
       { title: 'History', text: 'Every run, with filters and sorting, synced through your own iCloud.' },
@@ -54,7 +54,7 @@ const en: Record<Exclude<Route, ''>, Subpage> = {
     eyebrow: 'Live run', title: 'Eyes on the road', lead: 'Everything you need while running, without stopping to look.', visual: 'live',
     sections: [
       { title: 'Live metrics', text: 'Pace, distance, heart rate and cadence.' },
-      { title: 'Voice', text: 'Spoken announcements for every kilometre and interval.' },
+      { title: 'Voice', text: units('Spoken announcements for every kilometre and interval.', 'Spoken announcements for every mile and interval.') },
       { title: 'Target pace', text: 'Faster and Slower cues against the pace you set.' },
       { title: 'Lock Screen', text: 'A Live Activity on the Lock Screen and Dynamic Island.' },
       { title: 'Music', text: 'Control what is playing in Apple Music without leaving your run.' },
@@ -118,7 +118,7 @@ const es: typeof en = {
   'features/sessions/': {
     eyebrow: 'Sesiones', title: 'Entiende cada carrera', lead: 'Todo tu historial, y lo que pasó dentro de cada carrera.', visual: 'splits',
     sections: [
-      { title: 'Parciales', text: 'Un parcial por cada kilómetro completo.' },
+      { title: 'Parciales', text: units('Un parcial por cada kilómetro completo.', 'Un parcial por cada milla completa.') },
       { title: 'Gráficas', text: 'Ritmo y pulsaciones en todo el recorrido.' },
       { title: 'Zonas, cadencia, altitud', items: ['Tiempo en cada zona de frecuencia cardiaca', 'Cadencia', 'Perfil de altitud'] },
       { title: 'Historial', text: 'Todas tus carreras, con filtros y orden, sincronizadas con tu iCloud.' },
@@ -146,7 +146,7 @@ const es: typeof en = {
     eyebrow: 'En carrera', title: 'La vista en el camino', lead: 'Todo lo que necesitas mientras corres, sin pararte a mirar.', visual: 'live',
     sections: [
       { title: 'Métricas en vivo', text: 'Ritmo, distancia, pulsaciones y cadencia.' },
-      { title: 'Voz', text: 'Avisos hablados de cada kilómetro e intervalo.' },
+      { title: 'Voz', text: units('Avisos hablados de cada kilómetro e intervalo.', 'Avisos hablados de cada milla e intervalo.') },
       { title: 'Ritmo objetivo', text: 'Indicaciones de Más rápido y Más lento respecto al ritmo que marcas.' },
       { title: 'Pantalla de bloqueo', text: 'Una Live Activity en la pantalla de bloqueo y la Dynamic Island.' },
       { title: 'Música', text: 'Controla lo que suena en Apple Music sin salir de la carrera.' },

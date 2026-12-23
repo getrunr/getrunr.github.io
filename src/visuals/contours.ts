@@ -35,10 +35,10 @@ export const contours = [
 ]
 
 export const elevations = [
-  { x: 668, y: 558, text: '50 m' },
-  { x: 416, y: 270, text: '70 m' },
-  { x: 591, y: 292, text: '90 m' },
-  { x: 764, y: 199, text: '110 m' },
-  { x: 913, y: 148, text: '130 m' },
-  { x: 855, y: 76, text: '150 m' },
+  { x: 668, y: 558, metres: 50 },
+  { x: 416, y: 270, metres: 70 },
+  { x: 591, y: 292, metres: 90 },
+  { x: 764, y: 199, metres: 110 },
+  { x: 913, y: 148, metres: 130 },
+  { x: 855, y: 76, metres: 150 },
 ]
