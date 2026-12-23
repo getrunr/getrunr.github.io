@@ -870,10 +870,12 @@ button {
 }
 
 .devices {
+  /* Los dispositivos se miden contra la columna, no contra la ventana. */
+  container-type: inline-size;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(var(--space-md), 3vw, var(--space-xxxl));
+  gap: clamp(8px, 2vw, 24px);
   padding-bottom: var(--space-xxxl);
 }
 
@@ -886,25 +888,25 @@ button {
 }
 
 .device--watch {
-  width: clamp(40px, 7vw, 72px);
+  width: clamp(32px, 9cqw, 72px);
   aspect-ratio: 5 / 6;
   border-radius: 30%;
 }
 
 .device--phone {
-  width: clamp(52px, 9vw, 96px);
+  width: clamp(40px, 12cqw, 96px);
   aspect-ratio: 9 / 19;
   border-radius: clamp(10px, 1.6vw, 18px);
 }
 
 .device--tablet {
-  width: clamp(84px, 15vw, 170px);
+  width: clamp(62px, 20cqw, 170px);
   aspect-ratio: 3 / 4;
   border-radius: clamp(10px, 1.4vw, 16px);
 }
 
 .device--mac {
-  width: clamp(110px, 21vw, 250px);
+  width: clamp(84px, 29cqw, 250px);
   aspect-ratio: 16 / 10;
   border-radius: clamp(6px, 1vw, 12px);
 }
@@ -946,11 +948,6 @@ button {
   }
 
   .device-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .device--watch { width: 32px; }
-  .device--phone { width: 40px; }
-  .device--tablet { width: 62px; }
-  .device--mac { width: 84px; }
 }
 
 /* --- Cinta -------------------------------------------------------------- */
